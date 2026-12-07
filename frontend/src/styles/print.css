@@ -1,0 +1,40 @@
+@media print {
+  @page {
+    margin: 16mm;
+  }
+
+  html,
+  body {
+    background-color: #ffffff !important;
+    color: #0f172a !important;
+    font-size: 11pt;
+  }
+
+  .no-print,
+  header,
+  footer,
+  nav,
+  .tv-floating-controls,
+  .tv-scroll-progress {
+    display: none !important;
+  }
+
+  .m3e-card,
+  .m3e-card-elevated,
+  .m3e-card-tonal {
+    background-color: #ffffff !important;
+    border: 1px solid #cbd5e1 !important;
+    box-shadow: none !important;
+    border-radius: 12px !important;
+    break-inside: avoid;
+  }
+
+  .print-expand {
+    display: block !important;
+  }
+
+  a {
+    color: #0f172a !important;
+    text-decoration: none !important;
+  }
+}
