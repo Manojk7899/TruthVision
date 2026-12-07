@@ -1,0 +1,18 @@
+{
+  "model_version": "truthvision_universal_v1",
+  "architecture": "genconvit_ed_plus_siglip2",
+  "backbone": "convnext_tiny",
+  "embedder": "swin_tiny_patch4_window7_224",
+  "num_classes": 2,
+  "num_frames": 64,
+  "image_size": 224,
+  "face_score_threshold": 0.5,
+  "ai_override_threshold": 0.75,
+  "weights_file": "genconvit_ed_inference.pth",
+  "face_detector_model": "face_detection_yunet_2023mar.onnx",
+  "siglip2_model_dir": "siglip2_ai_detector",
+  "normalization": {
+    "mean": [0.485, 0.456, 0.406],
+    "std": [0.229, 0.224, 0.225]
+  }
+}
