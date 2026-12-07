@@ -1,7 +1,7 @@
 const rawMaxMb = Number(import.meta.env.VITE_MAX_VIDEO_SIZE_MB);
 
 export const MAX_VIDEO_SIZE_MB =
-  Number.isFinite(rawMaxMb) && rawMaxMb > 0 ? rawMaxMb : 100;
+  Number.isFinite(rawMaxMb) && rawMaxMb > 0 ? rawMaxMb : 15;
 
 export const MAX_VIDEO_SIZE_BYTES = MAX_VIDEO_SIZE_MB * 1024 * 1024;
 
