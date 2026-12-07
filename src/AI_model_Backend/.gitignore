@@ -1,0 +1,37 @@
+# Virtual Environment
+venv/
+.venv/
+env/
+
+# Python Cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.ipynb_checkpoints/
+
+# Model Artifacts / Weights (large binary files)
+artifacts/**/*.pt
+artifacts/**/*.pth
+artifacts/**/*.pkl
+artifacts/**/*.safetensors
+artifacts/**/*.bin
+artifacts/**/*.onnx
+artifacts/*.pt
+artifacts/*.pth
+artifacts/*.pkl
+artifacts/*.safetensors
+artifacts/*.bin
+artifacts/*.onnx
+training/*.pt
+training/*.pkl
+
+# Video Data / Test Videos
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+
+# OS files
+.DS_Store
+Thumbs.db
