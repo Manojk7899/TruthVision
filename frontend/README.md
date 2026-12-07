@@ -114,7 +114,7 @@ TruthVision_v7/
      ```
    Supported environment variables:
    - `VITE_API_BASE_URL`: Base URL for your FastAPI backend (leave empty to use the Vite `/api` proxy to `http://localhost:8000`).
-   - `VITE_MAX_VIDEO_SIZE_MB`: Maximum upload limit in MB (defaults to `100`).
+   - `VITE_MAX_VIDEO_SIZE_MB`: Maximum upload limit in MB (defaults to `15`).
    - `VITE_CONTACT_EMAIL`: Support email shown in the footer.
 
 4. Start the development server:
