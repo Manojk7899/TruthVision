@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import {
   AlertCircle,
@@ -49,6 +50,19 @@ export function Dashboard({ latestResult }: DashboardProps) {
   const isReal = result.prediction === 'REAL';
   const badgeTone: StatusTone = isReal ? 'success' : 'error';
   const StatusIcon = isReal ? CheckCircle2 : AlertCircle;
+
+  useEffect(() => {
+    const root = document.documentElement;
+    if (!isReal) {
+      root.dataset.analysisAlert = 'fake';
+    } else {
+      delete root.dataset.analysisAlert;
+    }
+
+    return () => {
+      delete root.dataset.analysisAlert;
+    };
+  }, [isReal]);
 
   const faceCoverage =
     result.diagnostics.sampled_frames > 0
