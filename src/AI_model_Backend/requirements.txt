@@ -4,7 +4,7 @@ torchvision
 timm
 transformers
 safetensors
-opencv-python
+opencv-python-headless
 numpy
 pillow
 pyyaml
