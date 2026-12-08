@@ -1,0 +1,11 @@
+# Hugging Face model downloads: TruthVision deployment
+# Streamlit can download these at startup if Git LFS or large files are unavailable.
+
+# GenConViT-ED weights
+https://huggingface.co/Deressa/GenConViT/resolve/main/genconvit_ed_inference.pth
+
+# YuNet face detector
+https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx
+
+# SigLIP2 weights
+https://huggingface.co/prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2/resolve/main/model.safetensors
