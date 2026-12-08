@@ -1,7 +1,16 @@
+# Core ML & Deep Learning
+torch
+torchvision
+timm
+transformers
+safetensors
+opencv-python
+numpy
+pillow
+pyyaml
+scikit-learn
+
+# Optional Server / FastAPI Layer
 fastapi
 uvicorn[standard]
 python-multipart
-opencv-python
-numpy
-transformers
-torch

@@ -1,0 +1,27 @@
+AI_model_Backend/
+│
+├── artifacts/                                         # Deployment configuration & downloaded weights
+│   ├── config.json                                    # Model dimensions & SigLIP backbone settings
+│   └── labels.json                                    # Binary label map: {"0": "REAL", "1": "FAKE"}
+│   └── truthvision_weights.pkl                        # (Drop your Colab-trained weights here)
+│
+├── truthvision_ml/                                    # Core AI/ML module
+│   ├── __init__.py                                    # Exposes: from truthvision_ml import predict_video
+│   ├── frame_extractor.py                             # OpenCV uniform 64-frame sampling
+│   ├── preprocessor.py                                # SigLIP resizing (384x384) & RGB normalization
+│   ├── model.py                                       # SigLIP-So400M + Temporal Transformer + Head
+│   ├── losses.py                                      # Attention-Diversity loss formulation
+│   └── inference.py                                   # CPU inference engine & predict_video()
+│
+├── training/                                          # Google Colab GPU training pipeline
+│   ├── dataset.py                                     # PyTorch Dataset loader for video directories
+│   ├── train.py                                       # Colab CLI training script with metrics (AUC, Acc)
+│   └── TruthVision_Colab_Training.ipynb               # Turnkey Google Colab notebook (.ipynb)
+│
+├── tests/                                             # Unit verification tests
+│   ├── test_frame_extractor.py                        # Tests 64-frame extraction on synthetic video
+│   └── test_model_forward.py                          # Tests forward tensor shapes & loss functions
+│
+├── .gitignore                                         # Prevents committing large .pkl/.pt files and venv
+├── requirements.txt                                   # Python dependencies
+└── main.py                                            # Local CLI runner: python main.py <video_path>

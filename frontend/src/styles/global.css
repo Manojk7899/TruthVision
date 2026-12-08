@@ -1,0 +1,253 @@
+@import 'tailwindcss';
+@import './tokens.css';
+@import './print.css';
+
+@layer base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  html {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    background-color: var(--md-surface);
+    color: var(--md-on-surface);
+    overflow-x: clip;
+    transition: background-color 280ms var(--md-sys-motion-standard), color 220ms var(--md-sys-motion-standard);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-display {
+    font-family: 'Outfit', 'Plus Jakarta Sans', sans-serif;
+    color: var(--md-on-surface);
+    letter-spacing: -0.025em;
+    line-height: 1.12;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  button,
+  a,
+  input,
+  select,
+  textarea {
+    font-family: inherit;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--md-primary);
+    outline-offset: 2px;
+  }
+}
+
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 100;
+  padding: 12px 20px;
+  border-radius: var(--md-sys-shape-corner-full);
+  background-color: var(--md-primary);
+  color: var(--md-on-primary);
+  font-weight: 600;
+  font-size: 0.875rem;
+  text-decoration: none;
+  transition: top 180ms var(--md-sys-motion-spring-spatial);
+}
+
+.skip-link:focus {
+  top: 16px;
+}
+
+/* Material 3 Expressive Surface Hierarchy */
+.m3e-card {
+  background-color: var(--md-surface-container-low);
+  border-radius: var(--md-sys-shape-corner-xl);
+  transition: background-color 240ms ease, transform 280ms var(--md-sys-motion-spring-spatial), box-shadow 240ms ease;
+}
+
+.m3e-card-elevated {
+  background-color: var(--md-surface-container-lowest);
+  border-radius: var(--md-sys-shape-corner-xl);
+  box-shadow: var(--md-shadow-sm);
+  border: 1px solid color-mix(in srgb, var(--md-outline-variant) 55%, transparent);
+}
+
+.m3e-card-tonal {
+  background-color: var(--md-surface-container);
+  border-radius: var(--md-sys-shape-corner-lg);
+}
+
+/* M3 Expressive Shape Morph Pill -> Rounded Rect on Active */
+.m3e-morph-pill {
+  border-radius: 9999px;
+  transition: border-radius 240ms var(--md-sys-motion-spring-spatial),
+    transform 240ms var(--md-sys-motion-spring-spatial),
+    background-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.m3e-morph-pill:hover:not(:disabled) {
+  border-radius: 20px;
+}
+
+.m3e-morph-pill:active:not(:disabled) {
+  border-radius: 14px;
+  transform: scale(0.97);
+}
+
+/* M3 Expressive Squircle FAB Morph */
+.m3e-fab {
+  border-radius: 20px;
+  box-shadow: var(--md-shadow-md);
+  transition: border-radius 260ms var(--md-sys-motion-spring-spatial),
+    transform 260ms var(--md-sys-motion-spring-spatial),
+    box-shadow 200ms ease;
+}
+
+.m3e-fab:hover {
+  border-radius: 9999px;
+  transform: translateY(-2px) scale(1.03);
+  box-shadow: var(--md-shadow-lg);
+}
+
+.m3e-fab:active {
+  transform: scale(0.95);
+}
+
+/* M3 Expressive Wavy Progress Keyframes */
+@keyframes m3e-wave-shift {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-48px);
+  }
+}
+
+.m3e-wave-animate {
+  animation: m3e-wave-shift 1.2s linear infinite;
+}
+
+@keyframes tv-scan-line {
+  0% {
+    top: 4%;
+  }
+  50% {
+    top: 94%;
+  }
+  100% {
+    top: 4%;
+  }
+}
+
+.tv-scan-line {
+  animation: tv-scan-line 3.2s ease-in-out infinite;
+}
+
+@keyframes m3e-slow-spin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.m3e-spin-slow {
+  animation: m3e-slow-spin 18s linear infinite;
+}
+
+.tv-spin-slow {
+  animation: m3e-slow-spin 1.6s linear infinite;
+}
+
+/* Minimal Facial Analysis Visualization (9s seamless loop) */
+@keyframes tv-face-silhouette {
+  0%, 100% { opacity: 0.35; }
+  14%, 84% { opacity: 0.96; }
+  94% { opacity: 0.35; }
+}
+@keyframes tv-face-landmarks-a {
+  0%, 10%, 95%, 100% { opacity: 0; }
+  20%, 82% { opacity: 0.95; }
+}
+@keyframes tv-face-landmarks-b {
+  0%, 18%, 95%, 100% { opacity: 0; }
+  28%, 82% { opacity: 0.95; }
+}
+@keyframes tv-face-landmarks-c {
+  0%, 26%, 95%, 100% { opacity: 0; }
+  36%, 82% { opacity: 0.95; }
+}
+@keyframes tv-face-mesh {
+  0%, 26%, 95%, 100% { opacity: 0; stroke-dashoffset: 180; }
+  52%, 82% { opacity: 0.56; stroke-dashoffset: 0; }
+}
+@keyframes tv-face-sweep {
+  0%, 42% { opacity: 0; transform: translateY(62px); }
+  48% { opacity: 1; transform: translateY(62px); }
+  72% { opacity: 1; transform: translateY(282px); }
+  78%, 100% { opacity: 0; transform: translateY(282px); }
+}
+@keyframes tv-face-region-a {
+  0%, 52%, 84%, 100% { opacity: 0; }
+  58%, 68% { opacity: 1; }
+}
+@keyframes tv-face-region-b {
+  0%, 60%, 88%, 100% { opacity: 0; }
+  66%, 76% { opacity: 1; }
+}
+@keyframes tv-face-region-c {
+  0%, 68%, 92%, 100% { opacity: 0; }
+  74%, 83% { opacity: 1; }
+}
+
+.tv-face-silhouette { animation: tv-face-silhouette 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-landmarks-a { animation: tv-face-landmarks-a 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-landmarks-b { animation: tv-face-landmarks-b 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-landmarks-c { animation: tv-face-landmarks-c 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-mesh { stroke-dasharray: 180; animation: tv-face-mesh 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-sweep { animation: tv-face-sweep 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-region-a { animation: tv-face-region-a 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-region-b { animation: tv-face-region-b 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+.tv-face-region-c { animation: tv-face-region-c 9s cubic-bezier(0.4, 0, 0.2, 1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .m3e-wave-animate,
+  .m3e-spin-slow,
+  .tv-scan-line,
+  .tv-spin-slow,
+  .tv-face-silhouette,
+  .tv-face-landmarks-a,
+  .tv-face-landmarks-b,
+  .tv-face-landmarks-c,
+  .tv-face-mesh,
+  .tv-face-sweep,
+  .tv-face-region-a,
+  .tv-face-region-b,
+  .tv-face-region-c {
+    animation: none !important;
+  }
+}
