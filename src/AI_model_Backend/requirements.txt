@@ -10,7 +10,10 @@ pillow
 pyyaml
 scikit-learn
 
-# Optional Server / FastAPI Layer
+# Optional FastAPI server
 fastapi
 uvicorn[standard]
 python-multipart
+
+# Streamlit UI
+streamlit

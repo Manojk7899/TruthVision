@@ -10,41 +10,44 @@ Universal deepfake and AI-generated video detection pipeline built in Python and
 * **Full-Frame AI Detector (`truthvision_ml/ai_detector.py`):** Pretrained SigLIP2 classifier for full-frame AI-generated video detection, including videos without faces.
 * **Inference Entry Point (`truthvision_ml/inference.py`):** Loads artifacts once on CPU and exposes `predict_video(video_path)`.
 * **HTTP API (`app.py`):** FastAPI endpoint for frontend uploads and a lightweight health check.
+* **Streamlit UI (`../../streamlit_app.py`):** Standalone browser app for uploading and analyzing videos.
 
-## Setup
+## Model files required
 
-1. Install Python dependencies:
-   ```bash
-   pip install -r requirements.txt
-   ```
-2. Download the model files into `artifacts/` (large model binaries are excluded from Git):
-   * `artifacts/genconvit_ed_inference.pth` — [GenConViT weights](https://huggingface.co/Deressa/GenConViT/resolve/main/genconvit_ed_inference.pth)
-   * `artifacts/face_detection_yunet_2023mar.onnx` — [YuNet face detector](https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx)
-   * `artifacts/siglip2_ai_detector/model.safetensors` and its model config/processor files — from [SigLIP2 detector](https://huggingface.co/prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2)
+The model binaries are excluded from Git, so the inference app needs them available in `src/AI_model_Backend/artifacts/`:
 
-## Run the API
+* `artifacts/genconvit_ed_inference.pth` — [GenConViT weights](https://huggingface.co/Deressa/GenConViT/resolve/main/genconvit_ed_inference.pth)
+* `artifacts/face_detection_yunet_2023mar.onnx` — [YuNet face detector](https://github.com/opencv/opencv_zoo/raw/main/models/face_detection_yunet/face_detection_yunet_2023mar.onnx)
+* `artifacts/siglip2_ai_detector/` — model weights and configuration/processor files from [the SigLIP2 detector](https://huggingface.co/prithivMLmods/AI-vs-Deepfake-vs-Real-Siglip2)
+
+On Streamlit Community Cloud, provide these files in the deployed app's filesystem at that path (or adapt `DEFAULT_ARTIFACTS_DIR` in `truthvision_ml/inference.py` to a secure persistent download location). Do not commit large model files or secrets to the repository.
+
+## Run with Streamlit
+
+From the repository root:
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+For Streamlit Community Cloud, select this repository and the `tobiedit` branch, set the main file to `streamlit_app.py`, and use the root `requirements.txt`. Set `TRUTHVISION_MAX_UPLOAD_MB` to change the default 15 MB upload limit if needed.
+
+## Run the FastAPI service
 
 From `src/AI_model_Backend/`:
 
 ```bash
-python -m venv .venv
-# Linux/macOS
-source .venv/bin/activate
-# Windows PowerShell: .venv\\Scripts\\Activate.ps1
 pip install -r requirements.txt
 uvicorn app:app --host 0.0.0.0 --port 8000
 ```
 
-The frontend's Vite development server proxies `/api` to `http://localhost:8000`. Start it separately with `cd frontend && npm install && npm run dev`. The API supports:
-
-* `GET /api/health` — liveness check (`{"status":"ok"}`).
-* `POST /api/analyze` — multipart upload using the form field `video`; returns the prediction, confidence, probabilities, model version, and diagnostics consumed by the frontend.
-
-OpenAPI docs are available at `http://localhost:8000/docs`. Uploads are limited to 15 MB by default and temporary files are removed after inference. Configure `TRUTHVISION_MAX_UPLOAD_MB` to change the limit and `TRUTHVISION_CORS_ORIGINS` to set comma-separated allowed browser origins (defaults to localhost:5173 and 127.0.0.1:5173). Set `VITE_API_BASE_URL` in the frontend when the API is hosted at a different origin; otherwise Vite's `/api` proxy is used in development.
+The API supports `GET /api/health` and multipart `POST /api/analyze` (field name `video`). OpenAPI docs are at `http://localhost:8000/docs`.
 
 ## CLI
 
 ```bash
+cd src/AI_model_Backend
 python main.py path/to/video.mp4
 ```
 
