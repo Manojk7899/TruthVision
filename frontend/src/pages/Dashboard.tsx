@@ -138,6 +138,9 @@ export function Dashboard({ latestResult }: DashboardProps) {
         <section
           aria-labelledby="detection-result-heading"
           className="m3e-card-elevated p-6 sm:p-8 lg:col-span-7 flex flex-col justify-between gap-6"
+          style={{
+            backgroundColor: isReal ? 'var(--status-success-bg)' : 'var(--status-error-bg)',
+          }}
         >
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-3">
